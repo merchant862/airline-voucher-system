@@ -560,6 +560,7 @@
       await loadAgencies();
       await loadVoucherFormats();
       await loadLinkVoucherFormats();
+      updatePassengerFlightVisibility();
       loadThemeSelect('pdfThemeSelect', '<%= voucherData.pdfTheme || "blue" %>');
       loadThemeSelect('linkThemeSelect', '<%= voucherData.linkTheme || "blue" %>');
       await loadTransportList();
@@ -688,6 +689,15 @@
       window.open(`/api/voucher/template/${format.value}?theme=${theme.value}`, '_blank');
     }
 
+    function updatePassengerFlightVisibility() {
+      const downloadPath = document.getElementById('voucherFormatSelect')?.selectedOptions[0]?.dataset.ejsPath || '';
+      const linkPath = document.getElementById('linkVoucherFormatSelect')?.selectedOptions[0]?.dataset.ejsPath || '';
+      const hideCustomerFlights = /ktp/i.test(downloadPath) || /ktp/i.test(linkPath);
+      document.querySelectorAll('.passenger-flight-fields').forEach(fieldset => {
+        fieldset.hidden = hideCustomerFlights;
+      });
+    }
+
     async function loadVoucherFormatSelect(url, selectId, placeholder, selectedId) {
       const response = await fetch(url);
       const data = await response.json();
@@ -699,10 +709,12 @@
         const option = document.createElement('option');
         option.value = format.id;
         option.textContent = formatDisplayName(format, index, placeholder.replace('Select ', ''));
+        option.dataset.ejsPath = format.ejsPath || '';
         option.selected = String(format.id) === String(selectedId);
         select.appendChild(option);
       });
       select.addEventListener('change', () => {
+        updatePassengerFlightVisibility();
         if (select.value) {
           const themeId = selectId === 'voucherFormatSelect' ? 'pdfThemeSelect' : 'linkThemeSelect';
           openFormatDemo(selectId, themeId);
