@@ -151,13 +151,17 @@ async function downloadVoucherPdfController(req, res, next) {
       landing: voucherData.arrivalFlightLandingTime
     };
 
-    const isKtpFormat = voucherData.voucherFormat.ejsPath.toLowerCase().includes('ktp');
+    const downloadFormatPath = voucherData.voucherFormat.ejsPath.toLowerCase();
+    const isKtpFormat = downloadFormatPath.includes('ktp');
+    const isKtp3Format = downloadFormatPath.includes('ktp3');
     const flightGroups = groupCustomersByFlight(voucherData.customers, departureFallback, arrivalFallback);
     if (!flightGroups.length) flightGroups.push({ key: '', customers: [], customerIds: [] });
     const requestedGroup = isKtpFormat
       ? findRequestedFlightGroup(flightGroups, req.query.group)
       : null;
-    const renderGroups = isKtpFormat
+    const renderGroups = isKtp3Format
+      ? [{ customers: voucherData.customers, customerIds: voucherData.customers.map(c => String(c.id)) }]
+      : isKtpFormat
       ? (requestedGroup ? [requestedGroup] : flightGroups)
       : [{ key: '', customers: voucherData.customers, customerIds: voucherData.customers.map(c => String(c.id)) }];
 
@@ -311,7 +315,6 @@ async function downloadVoucherPdfController(req, res, next) {
       await document.fonts.ready;
     });
 
-    const downloadFormatPath = voucherData.voucherFormat.ejsPath.toLowerCase();
     const isKtp2Download = downloadFormatPath.includes('ktp2') || downloadFormatPath.includes('ktp-2');
     const pdfBuffer = await page.pdf({
       format: 'A4',

@@ -386,9 +386,9 @@ function openFormatDemo(formatId, themeId) {
 }
 
 function updateCreateCustomerFlightVisibility(root = document) {
-    const formatSelect = document.getElementById('voucherFormatSelect');
-    const formatPath = formatSelect?.selectedOptions[0]?.dataset.ejsPath || '';
-    const hideCustomerFlights = /ktp/i.test(formatPath);
+    const downloadPath = document.getElementById('voucherFormatSelect')?.selectedOptions[0]?.dataset.ejsPath || '';
+    const linkPath = document.getElementById('linkVoucherFormatSelect')?.selectedOptions[0]?.dataset.ejsPath || '';
+    const hideCustomerFlights = /ktp/i.test(downloadPath) || /ktp/i.test(linkPath);
 
     root.querySelectorAll('.passenger-flight-fields').forEach(fieldset => {
         fieldset.hidden = hideCustomerFlights;
@@ -632,6 +632,7 @@ async function loadLinkVoucherFormats() {
         });
 
         select.addEventListener('change', function () {
+            updateCreateCustomerFlightVisibility();
             if (!this.value) return;
             saveFormData();
             openFormatDemo('linkVoucherFormatSelect', 'linkThemeSelect');

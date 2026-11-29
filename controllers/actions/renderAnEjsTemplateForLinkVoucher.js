@@ -132,9 +132,11 @@ async function getVoucherTemplate(req, res, next) {
             landing: voucher.arrivalFlightLandingTime
         };
 
-        const isKtpFormat = voucher.linkVoucherFormat.ejsPath.toLowerCase().includes('ktp');
+        const linkFormatPath = voucher.linkVoucherFormat.ejsPath.toLowerCase();
+        const isKtpFormat = linkFormatPath.includes('ktp');
+        const isKtp3Format = linkFormatPath.includes('ktp3');
         const flightGroups = groupCustomersByFlight(voucher.customers, departureFlight, arrivalFlight);
-        const requestedGroup = isKtpFormat
+        const requestedGroup = isKtpFormat && !isKtp3Format
             ? findRequestedFlightGroup(flightGroups, req.query.group)
             : null;
         const customersForRender = requestedGroup?.customers || voucher.customers;
