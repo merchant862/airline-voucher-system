@@ -273,8 +273,8 @@ async function getVoucherTemplate(req, res, next) {
             passengerFlights: passengerFlightData.passengerFlights,
             passengerFlightRows: passengerFlightData.passengerFlightRows,
             passengerFlightDisplay: passengerFlightData.passengerFlightDisplay,
-            departureFlight: passengerFlightData.departureFlight,
-            arrivalFlight: passengerFlightData.arrivalFlight,
+            departureFlight: isKtp3Format ? departureFlight : passengerFlightData.departureFlight,
+            arrivalFlight: isKtp3Format ? arrivalFlight : passengerFlightData.arrivalFlight,
             qrImage,
             pdfUrl: `/voucher/download/${voucher.id}?view=1${requestedGroup ? `&group=${encodeURIComponent(requestedGroup.customerIds.join(','))}` : ''}`,
             verifiedImage: getVerifiedImagePath(voucher.linkVoucherFormat?.ejsPath)

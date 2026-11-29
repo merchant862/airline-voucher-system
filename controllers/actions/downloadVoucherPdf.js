@@ -250,8 +250,8 @@ async function downloadVoucherPdfController(req, res, next) {
       passengerFlights: passengerFlightData.passengerFlights,
       passengerFlightRows: passengerFlightData.passengerFlightRows,
       passengerFlightDisplay: passengerFlightData.passengerFlightDisplay,
-      departureFlight: passengerFlightData.departureFlight,
-      arrivalFlight: passengerFlightData.arrivalFlight,
+      departureFlight: isKtp3Format ? departureFallback : passengerFlightData.departureFlight,
+      arrivalFlight: isKtp3Format ? arrivalFallback : passengerFlightData.arrivalFlight,
 
       notes: voucherData.notes.map(n => n.content).join('\n'),
       qrImage,

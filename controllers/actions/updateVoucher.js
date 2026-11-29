@@ -287,7 +287,9 @@ async function updateVoucherController(req, res, next) {
             } catch { return null; }
         };
 
-        const isKtpFormat = voucherData.voucherFormat?.ejsPath?.toLowerCase().includes('ktp');
+        const updateFormatPath = voucherData.voucherFormat?.ejsPath?.toLowerCase() || '';
+        const isKtpFormat = updateFormatPath.includes('ktp');
+        const isKtp3Format = updateFormatPath.includes('ktp3');
         const qrImage = await generateVoucherQr(
             voucherId,
             isKtpFormat ? voucherData.customers.map(customer => String(customer.id)) : [],
@@ -336,8 +338,22 @@ async function updateVoucherController(req, res, next) {
                 checkIn: formatDate(h.checkInDate), checkOut: formatDate(h.checkOutDate), nights: h.noOfNights
             })),
             passengerFlights: passengerFlightData.passengerFlights,
-            departureFlight: passengerFlightData.departureFlight,
-            arrivalFlight: passengerFlightData.arrivalFlight,
+            departureFlight: isKtp3Format ? {
+                date: formatDate(voucherData.departureFlightDate),
+                flightNo: voucherData.departureFlightNo,
+                fromCity: voucherData.departureFlightFromCity,
+                toCity: voucherData.departureFlightToCity,
+                takeoff: voucherData.departureFlightTakeOffTime,
+                landing: voucherData.departureFlightLandingTime
+            } : passengerFlightData.departureFlight,
+            arrivalFlight: isKtp3Format ? {
+                date: formatDate(voucherData.arrivalFlightDate),
+                flightNo: voucherData.arrivalFlightNo,
+                fromCity: voucherData.arrivalFlightFromCity,
+                toCity: voucherData.arrivalFlightToCity,
+                takeoff: voucherData.arrivalFlightTakeOffTime,
+                landing: voucherData.arrivalFlightLandingTime
+            } : passengerFlightData.arrivalFlight,
             notes: voucherData.notes.map(n => n.content).join('\n'),
             qrImage,
             urduInstructionsImage: await getBase64Image('/images/ktp-urdu-instructions.jpg'),
