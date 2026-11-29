@@ -2,7 +2,7 @@
   function safe(value) { return value == null ? '' : String(value); }
   function shortTime(value) {
     const text = safe(value).trim();
-    const match = text.match(/^(\d{1,2}:\d{2})(?::\d{2}(?:\.\d+)?)?$/);
+    const match = text.match(/(\d{1,2}:\d{2})(?::\d{2}(?:\.\d+)?)?/);
     return match ? match[1] : text;
   }
   function shortDate(value) {
