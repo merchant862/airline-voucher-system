@@ -15,7 +15,7 @@ module.exports = (sequelize, DataTypes) => {
   };
   hotelsList.init({
     name: DataTypes.STRING,
-    city: DataTypes.ENUM('MAKKAH','MADINAH','RIYADH','JEDDAH')
+    city: DataTypes.ENUM('MAKKAH','MADINAH','RIYADH','JEDDAH','DAMMAM')
   }, {
     sequelize,
     modelName: 'hotelsList',

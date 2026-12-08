@@ -769,6 +769,7 @@ function addHotel(prefill = {}) {
             <option value="MADINAH" ${prefill.hotelCity === 'MADINAH' ? 'selected' : ''}>MADINAH</option>
             <option value="RIYADH" ${prefill.hotelCity === 'RIYADH' ? 'selected' : ''}>RIYADH</option>
             <option value="JEDDAH" ${prefill.hotelCity === 'JEDDAH' ? 'selected' : ''}>JEDDAH</option>
+            <option value="DAMMAM" ${prefill.hotelCity === 'DAMMAM' ? 'selected' : ''}>DAMMAM</option>
         </select>
 
         <label>Hotel Name</label>
@@ -840,7 +841,7 @@ function addHotel(prefill = {}) {
     checkinInput.addEventListener('change', calculateNights);
     checkoutInput.addEventListener('change', calculateNights);
 
-    if (prefill.hotelCity === 'MAKKAH' || prefill.hotelCity === 'MADINAH') {
+    if (prefill.hotelCity === 'MAKKAH' || prefill.hotelCity === 'MADINAH' || prefill.hotelCity === 'RIYADH') {
         swapHotelInputByCity(prefill.hotelCity, div, prefill.hotelName || '');
     }
 
@@ -850,7 +851,7 @@ function addHotel(prefill = {}) {
 async function swapHotelInputByCity(city, div, selectedHotelName = '') {
     let hotelInput = div.querySelector('[name="hotelName[]"]');
 
-    if (city === 'MAKKAH' || city === 'MADINAH') {
+    if (city === 'MAKKAH' || city === 'MADINAH' || city === 'RIYADH') {
         try {
             const res = await fetch('/api/list/hotels');
             const data = await res.json();

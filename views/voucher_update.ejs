@@ -439,6 +439,7 @@
               <option value="MADINAH" <%= hotel.city === 'MADINAH' ? 'selected' : '' %>>MADINAH</option>
               <option value="RIYADH" <%= hotel.city === 'RIYADH' ? 'selected' : '' %>>RIYADH</option>
               <option value="JEDDAH" <%= hotel.city === 'JEDDAH' ? 'selected' : '' %>>JEDDAH</option>
+              <option value="DAMMAM" <%= hotel.city === 'DAMMAM' ? 'selected' : '' %>>DAMMAM</option>
             </select>
 
             <label>Hotel Name</label>
@@ -838,6 +839,7 @@
           <option value="MADINAH">MADINAH</option>
           <option value="RIYADH">RIYADH</option>
           <option value="JEDDAH">JEDDAH</option>
+          <option value="DAMMAM">DAMMAM</option>
         </select>
 
         <label>Hotel Name</label>
@@ -914,7 +916,7 @@
       checkoutInput.addEventListener('change', calculateNights);
 
       // existing row initialization: if city already selected and is MAKKAH/MADINAH, convert hotel input -> select
-      if (citySelect.value === 'MAKKAH' || citySelect.value === 'MADINAH') {
+      if (citySelect.value === 'MAKKAH' || citySelect.value === 'MADINAH' || citySelect.value === 'RIYADH') {
         handleHotelCityChange(div, citySelect.value, true);
       }
 
@@ -926,7 +928,7 @@
       let hotelField = div.querySelector('.hotelNameInput, .hotelNameSelect');
       const currentValue = (hotelField && hotelField.value) ? hotelField.value : (hotelField?.dataset?.initialValue || '');
 
-      if (city === 'MAKKAH' || city === 'MADINAH') {
+      if (city === 'MAKKAH' || city === 'MADINAH' || city === 'RIYADH') {
         const filteredHotels = (hotelsListData || [])
           .filter(h => h.city === city)
           .sort((a, b) => (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' }));
