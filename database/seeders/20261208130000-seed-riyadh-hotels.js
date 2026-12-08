@@ -50,13 +50,14 @@ module.exports = {
       'Olaya St, Al Wurud'
     ];
 
+    const uniqueNames = [...new Set(names)];
     const existing = await queryInterface.sequelize.query(
       "SELECT `name` FROM `hotelsLists` WHERE `city` = 'RIYADH'",
       { type: Sequelize.QueryTypes.SELECT }
     );
     const existingNames = new Set(existing.map(row => row.name));
     const now = new Date();
-    const rows = names
+    const rows = uniqueNames
       .filter(name => !existingNames.has(name))
       .map(name => ({ name, city: 'RIYADH', createdAt: now, updatedAt: now }));
 
