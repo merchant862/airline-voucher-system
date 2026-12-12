@@ -189,10 +189,10 @@
 <!-- Table Container + Search -->
 <div style="width:95%; max-width:1000px; margin:20px auto;">
     <div style="margin-bottom:12px; display:flex; justify-content:flex-end;">
-        <input 
+            <input
             type="text" 
             id="voucherSearch" 
-            placeholder="Search voucher no or passenger name" 
+            placeholder="Search voucher no, name or passport"
             style="
                 padding:8px 12px; 
                 border-radius:8px; 
@@ -203,6 +203,21 @@
                 box-sizing:border-box;
             "
         />
+        <input
+            type="date"
+            id="voucherFromDate"
+            title="Filter vouchers from this date"
+            aria-label="From date"
+            style="padding:8px 12px;margin-left:8px;border-radius:8px;border:1px solid #444;background:#2a2a50;color:#fff;box-sizing:border-box;"
+        />
+        <input
+            type="date"
+            id="voucherToDate"
+            title="Filter vouchers to this date"
+            aria-label="To date"
+            style="padding:8px 12px;margin-left:8px;border-radius:8px;border:1px solid #444;background:#2a2a50;color:#fff;box-sizing:border-box;"
+        />
+        <button type="button" onclick="clearVoucherDates()" style="padding:8px 12px;margin-left:8px;border:none;border-radius:8px;background:#555;color:#fff;cursor:pointer;">Clear dates</button>
     </div>
 
     <div style="overflow-x:auto;">
@@ -236,11 +251,13 @@ let totalActiveVouchers = 0;
 let totalInactiveVouchers = 0;
 
 // --------------------- FETCH VOUCHERS ---------------------
-async function fetchVouchers(page = 1, search = '') {
+async function fetchVouchers(page = 1, search = '', fromDate = '', toDate = '') {
     try {
         const query = new URLSearchParams({
             page: page,
-            search: search
+            search: search,
+            fromDate: fromDate,
+            toDate: toDate
         });
 
         const res = await fetch(`/api/dashboard?${query.toString()}`, {
@@ -346,30 +363,63 @@ document.addEventListener('DOMContentLoaded', function() {
 
             debounceTimer = setTimeout(() => {
                 currentPage = 1;
-                fetchVouchers(currentPage, this.value.trim());
+                fetchVouchers(
+                    currentPage,
+                    this.value.trim(),
+                    document.getElementById('voucherFromDate').value,
+                    document.getElementById('voucherToDate').value
+                );
             }, 300);
         });
     }
 
+    const fromDateInput = document.getElementById('voucherFromDate');
+    const toDateInput = document.getElementById('voucherToDate');
+    const onDateChange = function() {
+            if (fromDateInput.value && toDateInput.value && fromDateInput.value > toDateInput.value) {
+                toDateInput.value = fromDateInput.value;
+            }
+            currentPage = 1;
+            fetchVouchers(
+                currentPage,
+                document.getElementById('voucherSearch').value.trim(),
+                fromDateInput.value,
+                toDateInput.value
+            );
+        };
+    if (fromDateInput) fromDateInput.addEventListener('change', onDateChange);
+    if (toDateInput) toDateInput.addEventListener('change', onDateChange);
+
     fetchVouchers(currentPage, '');
 });
+
+function clearVoucherDates() {
+    document.getElementById('voucherFromDate').value = '';
+    document.getElementById('voucherToDate').value = '';
+    currentPage = 1;
+    fetchVouchers(currentPage, document.getElementById('voucherSearch').value.trim(), '', '');
+}
 
 // --------------------- PAGINATION ---------------------
 function prevPage() {
     const search = document.getElementById('voucherSearch').value.trim();
+    const fromDate = document.getElementById('voucherFromDate').value;
+    const toDate = document.getElementById('voucherToDate').value;
 
     if (currentPage > 1) {
         currentPage--;
-        fetchVouchers(currentPage, search);
+        fetchVouchers(currentPage, search, fromDate, toDate);
     }
 }
 
 function nextPage() {
     const search = document.getElementById('voucherSearch').value.trim();
+    const fromDate = document.getElementById('voucherFromDate').value;
+    const toDate = document.getElementById('voucherToDate').value;
 
     if (currentPage * pageSize < totalVouchers) {
         currentPage++;
-        fetchVouchers(currentPage, search);
+        fetchVouchers(currentPage, search, fromDate, toDate);
     }
 }
 

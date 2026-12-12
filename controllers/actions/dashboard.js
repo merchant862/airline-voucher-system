@@ -11,6 +11,18 @@ function getPassengerName(customerList = []) {
   return (familyHead || customerList[0]).customerName || '';
 }
 
+function formatPakistanDate(value) {
+  if (!value) return '';
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Karachi',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date(value));
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
 const listVouchersController = async (req, res, next) => {
   try {
     const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
@@ -18,16 +30,40 @@ const listVouchersController = async (req, res, next) => {
     const offset = (page - 1) * pageSize;
 
     const search = String(req.query.search || '').trim();
+    const fromDate = String(req.query.fromDate || req.query.date || '').trim();
+    const toDate = String(req.query.toDate || req.query.date || '').trim();
 
     const where = {};
+
+    const validFromDate = /^\d{4}-\d{2}-\d{2}$/.test(fromDate) ? fromDate : '';
+    const validToDate = /^\d{4}-\d{2}-\d{2}$/.test(toDate) ? toDate : '';
+
+    if (validFromDate || validToDate) {
+      const startDate = validFromDate || validToDate;
+      const endDate = validToDate || validFromDate;
+      if (startDate > endDate) {
+        return res.status(400).json({
+          success: false,
+          error: 'From date cannot be after To date'
+        });
+      }
+
+      const nextDate = new Date(`${endDate}T00:00:00Z`);
+      nextDate.setUTCDate(nextDate.getUTCDate() + 1);
+      where.createdAt = {
+        [Op.gte]: `${startDate} 00:00:00`,
+        [Op.lt]: `${nextDate.toISOString().split('T')[0]} 00:00:00`
+      };
+    }
 
     if (search) {
       const matchingCustomers = await customers.findAll({
         attributes: ['voucherId'],
         where: {
-          customerName: {
-            [Op.like]: `%${search}%`
-          }
+          [Op.or]: [
+            { customerName: { [Op.like]: `%${search}%` } },
+            { customerPassport: { [Op.like]: `%${search}%` } }
+          ]
         },
         raw: true
       });
@@ -98,7 +134,7 @@ const listVouchersController = async (req, res, next) => {
       voucherNo: v.voucherNo,
       passengerName: getPassengerName(v.customers),
       status: v.status,
-      voucherDate: v.createdAt.toISOString().split('T')[0]
+      voucherDate: formatPakistanDate(v.createdAt)
     }));
 
     // ==============================
@@ -111,6 +147,8 @@ const listVouchersController = async (req, res, next) => {
       inactiveCount,
       page,
       pageSize,
+      fromDate: validFromDate,
+      toDate: validToDate,
       vouchers: formatted
     });
   } catch (err) {

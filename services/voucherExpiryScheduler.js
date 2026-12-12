@@ -51,6 +51,14 @@ function getVoucherDeparture(voucher) {
   return departureDate(voucher.departureFlightDate, voucher.departureFlightTakeOffTime);
 }
 
+function isVoucherExpired(voucher, hours, now = new Date()) {
+  const departure = getVoucherDeparture(voucher);
+  if (!departure) return false;
+
+  const expiresAt = new Date(departure.getTime() + (hours * 60 * 60 * 1000));
+  return expiresAt <= now;
+}
+
 async function expireVouchers() {
   const hours = await getExpiryHours();
   const now = new Date();
@@ -60,15 +68,17 @@ async function expireVouchers() {
   });
 
   for (const voucher of activeVouchers) {
-    const departure = getVoucherDeparture(voucher);
-    if (!departure) continue;
-
-    const expiresAt = new Date(departure.getTime() + (hours * 60 * 60 * 1000));
-    if (expiresAt <= now) {
+    if (isVoucherExpired(voucher, hours, now)) {
       await voucher.update({ status: 'inactive' });
       console.log(`Voucher ${voucher.voucherNo || voucher.id} expired automatically after departure.`);
     }
   }
 }
 
-module.exports = { expireVouchers, CHECK_INTERVAL_MS };
+module.exports = {
+  expireVouchers,
+  CHECK_INTERVAL_MS,
+  getExpiryHours,
+  getVoucherDeparture,
+  isVoucherExpired
+};

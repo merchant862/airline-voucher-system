@@ -79,7 +79,16 @@ async function addVoucherController(req, res, next) {
     const createRequestId = String(
         req.body.createRequestId || req.get('Idempotency-Key') || ''
     ).trim().slice(0, 64);
-    const { createRequestId: ignoredRequestId, ...voucherDetails } = req.body;
+    // Output format/theme are presentation choices, not voucher details. They
+    // must not allow the same business data to create another voucher.
+    const {
+        createRequestId: ignoredRequestId,
+        voucherFormatsId: ignoredVoucherFormat,
+        linkVoucherFormatsId: ignoredLinkVoucherFormat,
+        pdfTheme: ignoredPdfTheme,
+        linkTheme: ignoredLinkTheme,
+        ...voucherDetails
+    } = req.body;
     const normalizedVoucherDetails = normalizeFingerprintValue(voucherDetails) || {};
     const detailsFingerprint = crypto
         .createHash('sha256')

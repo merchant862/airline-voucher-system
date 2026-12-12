@@ -1,6 +1,7 @@
 'use strict';
 
 require('dotenv').config();
+process.env.TZ = 'Asia/Karachi';
 
 const { expireVouchers, CHECK_INTERVAL_MS } = require('../services/voucherExpiryScheduler');
 

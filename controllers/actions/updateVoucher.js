@@ -6,6 +6,7 @@ const puppeteer = require('puppeteer');
 const { generateVoucherQr } = require('./helpers/qrCode');
 const { getVoucherThemeKey, getVoucherTheme, getUrduFontData } = require('./helpers/voucherThemes');
 const { buildPassengerFlightData, normalizeFlightValue, normalizePassengerFlightValue } = require('./helpers/passengerFlights');
+const { getExpiryHours, isVoucherExpired } = require('../../services/voucherExpiryScheduler');
 const { vouchers, customers, hotels, transports, notes, agencies, foreignAgencies, voucherFormats } = require('./../../database/models');
 
 function getFamilyHeadName(customerList = []) {
@@ -84,9 +85,21 @@ async function updateVoucherController(req, res, next) {
             return res.status(400).json({ error: 'Invalid voucher format selected' });
         }
 
-        const status = ['active', 'inactive'].includes(req.body.status)
+        let status = ['active', 'inactive'].includes(req.body.status)
             ? req.body.status
             : voucher.status;
+
+        // Re-activating a voucher is allowed only while the updated departure
+        // date/time is still inside the configured expiry window.
+        if (status === 'active') {
+            const expiryHours = await getExpiryHours();
+            if (isVoucherExpired({
+                departureFlightDate: req.body.departureFlightDate,
+                departureFlightTakeOffTime: req.body.departureFlightTakeOffTime
+            }, expiryHours)) {
+                status = 'inactive';
+            }
+        }
 
         // ==============================
         // 1️⃣ UPDATE VOUCHER FIELDS
