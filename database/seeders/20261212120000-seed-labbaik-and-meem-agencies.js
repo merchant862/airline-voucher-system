@@ -10,13 +10,6 @@ module.exports = {
         address: null,
         phone: null,
         email: null
-      },
-      {
-        name: 'MEEM TRAVELS',
-        image: 'public/images/demo-meem-20261213.jpeg',
-        address: 'Office Unit:727,Block-14,Al-Mashriq Shopping Centre Gulshan-e-iqbal',
-        phone: null,
-        email: null
       }
     ];
 
@@ -28,7 +21,7 @@ module.exports = {
 
   async down(queryInterface) {
     await queryInterface.sequelize.query(
-      "DELETE FROM agencies WHERE image IN ('public/images/demo-labbaik-20261213.jpeg', 'public/images/demo-meem-20261213.jpeg')"
+      "DELETE FROM agencies WHERE image IN ('public/images/demo-labbaik-20261213.jpeg', 'public/images/demo-meem-20261213-v2.jpeg')"
     );
   }
 };
