@@ -1,9 +1,11 @@
 require('dotenv').config();
 const cluster = require('cluster');
 const os = require('os');
+const http = require('http');
 const cpus = os.cpus().length;
 
 const app = require('./app');
+const { attachPassportCheckWebSocket } = require('../services/passportCheckSocket');
 const PORT = process.env.PORT || 3000;
 
 if (process.env.NODE_ENV === 'production') {
@@ -17,7 +19,9 @@ if (process.env.NODE_ENV === 'production') {
             setTimeout(() => cluster.fork(), 1000);
         });
     } else {
-        const server = app.listen(PORT, () => {
+        const server = http.createServer(app);
+        attachPassportCheckWebSocket(server);
+        server.listen(PORT, () => {
             console.log(`Worker ${process.pid} started - listening on http://localhost:${PORT}`);
         });
 
@@ -25,7 +29,9 @@ if (process.env.NODE_ENV === 'production') {
         process.on('SIGINT', () => server.close(() => process.exit(0)));
     }
 } else {
-    app.listen(PORT, () => {
+    const server = http.createServer(app);
+    attachPassportCheckWebSocket(server);
+    server.listen(PORT, () => {
         console.log(`Development Environment - http://localhost:${PORT}`);
     });
 }
