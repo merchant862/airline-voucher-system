@@ -108,6 +108,13 @@ body { background: #e8e8e8; }
 	z-index: 3002;
 	object-fit: contain;
 }
+.ktp-dynamic-logo.ktp-large-logo {
+	left: 323px;
+	top: 22px;
+	width: 190px;
+	height: 95px;
+}
+.ktp-dynamic-logo.ktp-labbaik-logo { left: 313px; top: 17px; width: 240px !important; height: 120px !important; transform: none; }
 .ktp-logo-mask {
 	position:absolute;
 	left:350px;
@@ -589,7 +596,8 @@ body { background: #e8e8e8; }
 <div class="t c1" style="z-index:57;transform:matrix(1,0,0,1,104.9,44.59)">Voucher Date:</div>
 <% const formatHotelDate = (value) => { if (!value) return ''; const raw = String(value).trim().replaceAll('/', '-'); const compact = raw.match(/^(\d{1,2})-(\d{1,2})-(\d{2}|\d{4})$/); if (compact) { const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC']; return `${compact[1].padStart(2, '0')}-${months[Number(compact[2]) - 1] || compact[2]}-${compact[3].slice(-2)}`; } return formatRefDate(value); }; %>
 <div class="t c1" style="z-index:70;transform:matrix(1,0,0,1,183.75,44.59)"><%= formatRefDate(voucher?.date) %></div>
-<% if (company?.logo || foreignCompany?.logo) { %><div class="ktp-logo-mask" aria-hidden="true"></div><img class="ktp-dynamic-logo" src="<%= company?.logo || foreignCompany?.logo %>" alt="Company logo"><% } %>
+<% const ktpLogo = company?.logo || foreignCompany?.logo || ''; const largeLogo = /demo-meem-20261213/i.test(ktpLogo); const labbaikLogo = /demo-labbaik-20261213/i.test(ktpLogo); %>
+<% if (ktpLogo) { %><div class="ktp-logo-mask" aria-hidden="true"></div><img class="ktp-dynamic-logo<%= largeLogo ? ' ktp-large-logo' : '' %><%= labbaikLogo ? ' ktp-labbaik-logo' : '' %>" src="<%= ktpLogo %>" alt="Company logo"><% } %>
 <div class="ktp-company-name-pbt"><%= foreignName %><%= foreignName ? ' (PBT)' : '' %></div>
 <div class="t c1" style="z-index:115;transform:matrix(1,0,0,1,104.9,86.14)">Package:</div>
 <div class="t c1" style="z-index:123;transform:matrix(1,0,0,1,161.78,86.14)"><%= voucher?.package || '20' %></div>

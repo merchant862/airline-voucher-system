@@ -17,6 +17,8 @@
     .voucher-no { margin-top: 7px; font-size: 14px; }
     .header-center { text-align: center; }
     .logo { width: 118px; height: 62px; margin-top: 8px; object-fit: contain; transform: translateX(-12px); }
+    .logo.large-logo { width: 190px; height: 95px; margin-top: 0; }
+    .logo.labbaik-logo { width: 240px !important; height: 120px !important; margin-top: 0; transform: none; }
     .header-right { padding-top: 5px; text-align: right; color: #777; font-size: 7px; line-height: 1.5; }
     .foreign-name { color: #777; }
     .pbt-name { margin-top: 4px; }
@@ -87,7 +89,7 @@
   <% const adultCount = customers.filter(c => ['male','female'].includes((c.gender || '').toLowerCase())).length; const childCount = customers.filter(c => (c.gender || '').toLowerCase() === 'children').length; const infantCount = customers.filter(c => (c.gender || '').toLowerCase() === 'infant').length; %>
   <header class="header">
     <div class="header-left"><div class="title">HOTEL VOUCHER</div><div class="voucher-no"><%= voucher.voucherNo || '' %></div></div>
-    <div class="header-center"><% if (company?.logo) { %><img class="logo" src="<%= company.logo %>" alt="Local company logo"><% } %></div>
+    <div class="header-center"><% if (company?.logo) { %><img class="logo<%= /demo-meem-20261213/i.test(company.logo) ? ' large-logo' : '' %><%= /demo-labbaik-20261213/i.test(company.logo) ? ' labbaik-logo' : '' %>" src="<%= company.logo %>" alt="Local company logo"><% } %></div>
     <div class="header-right"><div class="foreign-name"><%= foreignBaseName %></div><div class="pbt-name"><%= foreignBaseName %><% if (foreignBaseName) { %> (PBT)<% } %></div></div>
   </header>
 
