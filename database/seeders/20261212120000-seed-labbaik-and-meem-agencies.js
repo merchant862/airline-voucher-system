@@ -10,6 +10,13 @@ module.exports = {
         address: null,
         phone: null,
         email: null
+      },
+      {
+        name: 'MEEM TRAVELS',
+        image: 'public/images/demo-meem-20261213-v2.jpeg',
+        address: 'Office Unit:727,Block-14,Al-Mashriq Shopping Centre Gulshan-e-iqbal',
+        phone: null,
+        email: null
       }
     ];
 
