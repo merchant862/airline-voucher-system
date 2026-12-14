@@ -1,3 +1,14 @@
+<%
+  const dateInputValue = (value) => {
+    if (!value) return '';
+    if (typeof value === 'string') return value.slice(0, 10);
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Karachi', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(value);
+    const date = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+    return `${date.year}-${date.month}-${date.day}`;
+  };
+%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -312,7 +323,7 @@
         </div>
         <div>
           <label>Date</label>
-          <input type="date" id="departureFlightDate" name="departureFlightDate" value="<%= voucherData.departureFlightDate ? new Date(voucherData.departureFlightDate).toISOString().split('T')[0] : '' %>" />
+          <input type="date" id="departureFlightDate" name="departureFlightDate" value="<%= dateInputValue(voucherData.departureFlightDate) %>" />
         </div>
         <div>
           <label>From City</label>
@@ -399,7 +410,7 @@
                 <h4>Departure Flight</h4>
                 <div class="flight-grid">
                   <div><label>Flight No</label><input type="text" class="customerDepartureFlightNoInput" value="<%= passenger.departureFlightNo || '' %>" placeholder="Flight Code" /></div>
-                  <div><label>Date</label><input type="date" class="customerDepartureFlightDateInput" value="<%= passenger.departureFlightDate ? new Date(passenger.departureFlightDate).toISOString().split('T')[0] : '' %>" /></div>
+                  <div><label>Date</label><input type="date" class="customerDepartureFlightDateInput" value="<%= dateInputValue(passenger.departureFlightDate) %>" /></div>
                   <div><label>From City</label><input type="text" class="customerDepartureFlightFromCityInput" value="<%= passenger.departureFlightFromCity || '' %>" placeholder="City" /></div>
                   <div><label>To City</label><input type="text" class="customerDepartureFlightToCityInput" value="<%= passenger.departureFlightToCity || '' %>" placeholder="City" /></div>
                   <div><label>Takeoff Time (24h)</label><input type="text" class="customerDepartureFlightTakeOffTimeInput" value="<%= passenger.departureFlightTakeOffTime || '' %>" placeholder="HH:MM" /></div>
