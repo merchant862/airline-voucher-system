@@ -330,6 +330,7 @@ async function updateVoucherController(req, res, next) {
                 email: voucherData.company?.email,
                 phone: voucherData.company?.phone,
                 address: voucherData.company?.address,
+                imagePath: voucherData.company?.image,
                 logo: await getBase64Image(voucherData.company?.image),
             },
             foreignCompany: {
@@ -337,6 +338,7 @@ async function updateVoucherController(req, res, next) {
                 email: voucherData.foreignCompany?.email,
                 phone: voucherData.foreignCompany?.phone,
                 address: voucherData.foreignCompany?.address,
+                imagePath: voucherData.foreignCompany?.image,
                 logo: await getBase64Image(voucherData.foreignCompany?.image)
             },
             transports: voucherData.transports.map(t => ({ type: t.type, route: t.route, rate: t.rate })),
