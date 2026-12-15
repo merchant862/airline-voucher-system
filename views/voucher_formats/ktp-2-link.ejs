@@ -68,6 +68,10 @@
       .logo { width: 68px; height: 36px; margin-top: 5px; transform: translateX(-3px); }
       .voucher-no { font-size: 9.5px; margin-top: 4px; }
       .header-right { font-size: 4.5px; }
+      .header.mobile-special-logo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: 2px; }
+      .header.mobile-special-logo .header-center, .header.mobile-special-logo .header-right { min-width: 0; }
+      .header.mobile-special-logo .header-right { writing-mode: horizontal-tb; overflow-wrap: anywhere; }
+      .header.mobile-special-logo .logo.large-logo, .header.mobile-special-logo .logo.labbaik-logo { width: 68px !important; height: 68px !important; max-width: 100%; margin-top: 0; transform: none; }
       .info { grid-template-columns: 1fr auto; gap: 3px 8px; padding-top: 12px; line-height: 1.5; }
       .info-row.right { justify-content: flex-end; }
       .info-row.pax { grid-column: 1; }
@@ -87,7 +91,7 @@
 <main class="voucher">
   <% const foreignBaseName = (foreignCompany?.name || '').replace(/\s*\(PBT\)\s*$/i, ''); %>
   <% const adultCount = customers.filter(c => ['male','female'].includes((c.gender || '').toLowerCase())).length; const childCount = customers.filter(c => (c.gender || '').toLowerCase() === 'children').length; const infantCount = customers.filter(c => (c.gender || '').toLowerCase() === 'infant').length; %>
-  <header class="header">
+  <header class="header<%= /demo-meem-20261213|demo-labbaik-20261213/i.test(company?.logo || '') ? ' mobile-special-logo' : '' %>">
     <div class="header-left"><div class="title">HOTEL VOUCHER</div><div class="voucher-no"><%= voucher.voucherNo || '' %></div></div>
     <div class="header-center"><% if (company?.logo) { %><img class="logo<%= /demo-meem-20261213/i.test(company.logo) ? ' large-logo' : '' %><%= /demo-labbaik-20261213/i.test(company.logo) ? ' labbaik-logo' : '' %>" src="<%= company.logo %>" alt="Local company logo"><% } %></div>
     <div class="header-right"><div class="foreign-name"><%= foreignBaseName %></div><div class="pbt-name"><%= foreignBaseName %><% if (foreignBaseName) { %> (PBT)<% } %></div></div>
