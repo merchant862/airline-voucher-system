@@ -9,6 +9,7 @@ const puppeteer = require('puppeteer'); // instead of puppeteer-core
 const { generateVoucherQr } = require('./helpers/qrCode');
 const { getVoucherThemeKey, getVoucherTheme, getUrduFontData } = require('./helpers/voucherThemes');
 const { buildPassengerFlightData, normalizePassengerFlightValue } = require('./helpers/passengerFlights');
+const { formatHotelDate, normalizeHotelDate, calculateHotelNights } = require('../../services/hotelDates');
 
 const { vouchers, 
     customers, 
@@ -210,9 +211,9 @@ async function addVoucherController(req, res, next) {
                 city: req.body.hotelCity?.[i]?.trim() || null,
                 roomType: req.body.hotelRoomType?.[i]?.trim() || null,
                 mealPlan: req.body.hotelMealPlan?.[i] || 'RO',
-                checkInDate: req.body.hotelCheckin?.[i] || null,
-                checkOutDate: req.body.hotelCheckout?.[i] || null,
-                noOfNights: req.body.hotelNoOfNights?.[i] || 0,
+                checkInDate: normalizeHotelDate(req.body.hotelCheckin?.[i]),
+                checkOutDate: normalizeHotelDate(req.body.hotelCheckout?.[i]),
+                noOfNights: calculateHotelNights(req.body.hotelCheckin?.[i], req.body.hotelCheckout?.[i]),
                 voucherId
             }));
             await hotels.bulkCreate(hotelsData, { transaction: t });
@@ -396,8 +397,8 @@ async function addVoucherController(req, res, next) {
         city: h.city,
         roomType: h.roomType,
         mealPlan: h.mealPlan,
-        checkIn: formatDate(h.checkInDate),
-        checkOut: formatDate(h.checkOutDate),
+        checkIn: formatHotelDate(h.checkInDate),
+        checkOut: formatHotelDate(h.checkOutDate),
         nights: h.noOfNights
     })),
     passengerFlights: passengerFlightData.passengerFlights,

@@ -7,6 +7,7 @@ const { generateVoucherQr } = require('./helpers/qrCode');
 const { getVoucherTheme, getUrduFontData } = require('./helpers/voucherThemes');
 const { buildPassengerFlightData } = require('./helpers/passengerFlights');
 const { groupCustomersByFlight, findRequestedFlightGroup } = require('./helpers/passengerFlightGroups');
+const { formatHotelDate } = require('../../services/hotelDates');
 
 const {
   vouchers,
@@ -239,8 +240,8 @@ async function downloadVoucherPdfController(req, res, next) {
         city: h.city,
         roomType: h.roomType,
         mealPlan: h.mealPlan,
-        checkIn: formatDate(h.checkInDate),
-        checkOut: formatDate(h.checkOutDate),
+        checkIn: formatHotelDate(h.checkInDate),
+        checkOut: formatHotelDate(h.checkOutDate),
         nights: h.noOfNights
       })),
 

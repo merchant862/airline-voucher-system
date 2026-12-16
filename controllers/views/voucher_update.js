@@ -1,5 +1,6 @@
 // controllers/voucherController.js
 const { vouchers, customers, hotels, transports, notes } = require('../../database/models');
+const { formatHotelDate } = require('../../services/hotelDates');
 
 // Render the Edit Voucher page
 async function renderEditVoucher(req, res, next) {
@@ -21,7 +22,7 @@ async function renderEditVoucher(req, res, next) {
         }
 
         // Render the EJS and send voucherData
-        res.render('../views/voucher_update.ejs', { voucherData }); 
+        res.render('../views/voucher_update.ejs', { voucherData, formatHotelDate });
     } catch (err) {
         next(err);
     }

@@ -486,10 +486,10 @@
             <input type="text" class="hotelConfirmationNoInput" name="hotels[<%= index %>][confirmationNo]" value="<%= hotel.confirmationNo || '' %>" placeholder="Confirmation No" /> -->
 
             <label>Check In Date</label>
-            <input type="date" class="hotelCheckin" name="hotels[<%= index %>][checkInDate]" value="<%= hotel.checkInDate ? new Date(hotel.checkInDate).toISOString().split('T')[0] : '' %>" />
+            <input type="date" class="hotelCheckin" name="hotels[<%= index %>][checkInDate]" value="<%= formatHotelDate(hotel.checkInDate) %>" />
 
             <label>Check Out Date</label>
-            <input type="date" class="hotelCheckout" name="hotels[<%= index %>][checkOutDate]" value="<%= hotel.checkOutDate ? new Date(hotel.checkOutDate).toISOString().split('T')[0] : '' %>" />
+            <input type="date" class="hotelCheckout" name="hotels[<%= index %>][checkOutDate]" value="<%= formatHotelDate(hotel.checkOutDate) %>" />
 
             <label>No of Nights</label>
             <input type="number" class="hotelNoOfNights" name="hotels[<%= index %>][noOfNights]" value="<%= hotel.noOfNights || 0 %>" min="0" placeholder="No of Nights" />
@@ -912,15 +912,11 @@
           return;
         }
 
-        const checkin = new Date(checkinVal + 'T00:00:00');
-        const checkout = new Date(checkoutVal + 'T00:00:00');
-
-        if (checkout > checkin) {
-          const diffMs = checkout - checkin;
-          nightsInput.value = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-        } else {
-          nightsInput.value = 0;
-        }
+        const dayNumber = (value) => {
+          const [year, month, day] = value.split('-').map(Number);
+          return Date.UTC(year, month - 1, day) / 86400000;
+        };
+        nightsInput.value = Math.max(0, dayNumber(checkoutVal) - dayNumber(checkinVal));
       }
 
       checkinInput.addEventListener('change', calculateNights);

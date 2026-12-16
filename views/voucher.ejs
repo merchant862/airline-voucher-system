@@ -851,16 +851,11 @@ function addHotel(prefill = {}) {
             return;
         }
 
-        const checkin = new Date(checkinInput.value);
-        const checkout = new Date(checkoutInput.value);
-
-        if (!isNaN(checkin.getTime()) && !isNaN(checkout.getTime()) && checkout > checkin) {
-            const diffTime = checkout - checkin;
-            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-            nightsInput.value = diffDays;
-        } else {
-            nightsInput.value = 0;
-        }
+        const dayNumber = (value) => {
+            const [year, month, day] = value.split('-').map(Number);
+            return Date.UTC(year, month - 1, day) / 86400000;
+        };
+        nightsInput.value = Math.max(0, dayNumber(checkoutInput.value) - dayNumber(checkinInput.value));
 
         saveFormData();
     }

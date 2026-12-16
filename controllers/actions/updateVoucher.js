@@ -7,6 +7,7 @@ const { generateVoucherQr } = require('./helpers/qrCode');
 const { getVoucherThemeKey, getVoucherTheme, getUrduFontData } = require('./helpers/voucherThemes');
 const { buildPassengerFlightData, normalizeFlightValue, normalizePassengerFlightValue } = require('./helpers/passengerFlights');
 const { getExpiryHours, isVoucherExpired } = require('../../services/voucherExpiryScheduler');
+const { formatHotelDate, normalizeHotelDate, calculateHotelNights } = require('../../services/hotelDates');
 const { vouchers, customers, hotels, transports, notes, agencies, foreignAgencies, voucherFormats } = require('./../../database/models');
 
 function getFamilyHeadName(customerList = []) {
@@ -194,9 +195,9 @@ async function updateVoucherController(req, res, next) {
                 roomType: h.roomType?.trim() || null,
                 mealPlan: h.mealPlan?.trim() || 'RO',
                 confirmationNo: h.confirmationNo?.trim() || existingHotelRows[i]?.confirmationNo || `CONF-${voucherId}-${Date.now()}-${i+1}`,
-                checkInDate: h.checkInDate || null,
-                checkOutDate: h.checkOutDate || null,
-                noOfNights: Number(h.noOfNights) || 0,
+                checkInDate: normalizeHotelDate(h.checkInDate),
+                checkOutDate: normalizeHotelDate(h.checkOutDate),
+                noOfNights: calculateHotelNights(h.checkInDate, h.checkOutDate),
                 voucherId
             }));
             await hotels.bulkCreate(hotelsData, { transaction: t });
@@ -350,7 +351,7 @@ async function updateVoucherController(req, res, next) {
             })),
             hotels: voucherData.hotels.map(h => ({
                 name: h.hotelName, confirmNo: h.confirmationNo, city: h.city, roomType: h.roomType, mealPlan: h.mealPlan,
-                checkIn: formatDate(h.checkInDate), checkOut: formatDate(h.checkOutDate), nights: h.noOfNights
+                checkIn: formatHotelDate(h.checkInDate), checkOut: formatHotelDate(h.checkOutDate), nights: h.noOfNights
             })),
             passengerFlights: passengerFlightData.passengerFlights,
             departureFlight: isKtp3Format ? {

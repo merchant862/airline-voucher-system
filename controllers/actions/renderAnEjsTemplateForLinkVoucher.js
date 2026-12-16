@@ -5,6 +5,7 @@ const { generateVoucherQr } = require('./helpers/qrCode');
 const { getVoucherTheme, getUrduFontData } = require('./helpers/voucherThemes');
 const { buildPassengerFlightData } = require('./helpers/passengerFlights');
 const { groupCustomersByFlight, findRequestedFlightGroup } = require('./helpers/passengerFlightGroups');
+const { formatHotelDate } = require('../../services/hotelDates');
 
 const {
     vouchers,
@@ -196,8 +197,8 @@ async function getVoucherTemplate(req, res, next) {
             city: h.city,
             roomType: h.roomType,
             mealPlan: h.mealPlan,
-            checkIn: h.checkInDate?.toISOString().split("T")[0],
-            checkOut: h.checkOutDate?.toISOString().split("T")[0],
+            checkIn: formatHotelDate(h.checkInDate),
+            checkOut: formatHotelDate(h.checkOutDate),
             nights: h.noOfNights
         }));
 
