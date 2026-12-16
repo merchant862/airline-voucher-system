@@ -494,6 +494,10 @@ function restoreFormData() {
     const simpleFieldIds = [
         'companySelect',
         'foreignCompanySelect',
+        'voucherFormatsId',
+        'linkVoucherFormatsId',
+        'pdfTheme',
+        'linkTheme',
         'departureFlightNo',
         'departureFlightDate',
         'departureFlightFromCity',
@@ -518,9 +522,6 @@ function restoreFormData() {
             }
         }
     });
-
-    document.getElementById('voucherFormatSelect').value = '';
-    document.getElementById('linkVoucherFormatSelect').value = '';
 
     // Restore customers
     const customerNames = normalizeArray(data['customerName[]']);
@@ -594,6 +595,7 @@ function restoreFormData() {
     // Restore agency dropdown labels
     restoreAgencySelection('localAgencyDropdown', 'companySelect', 'localAgencyOptions');
     restoreAgencySelection('foreignAgencyDropdown', 'foreignCompanySelect', 'foreignAgencyOptions');
+    updateCreateCustomerFlightVisibility();
 }
 
 function normalizeArray(value) {
