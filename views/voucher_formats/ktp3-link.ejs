@@ -157,7 +157,7 @@
     <section>
       <div class="section-title">Mutamers</div>
       <table class="passengers">
-        <thead><tr><th>SNO</th><th>Passport</th><th>Mutamer Name</th><th>G</th><th>PAX</th><th>Bed</th><th>Visa #</th><th>PNR</th></tr></thead>
+        <thead><tr><th>SNO</th><th>Passport</th><th>Mutamer Name</th><th>G</th><th>PAX</th><th>Bed</th><th>Visa #</th><th>PNR / Ticket #</th></tr></thead>
         <tbody>
           <% passengerList.forEach((customer, index) => { %>
             <tr><td><%= index + 1 %></td><td><%= safe(customer.passport) %></td><td><%= safe(customer.name) %></td><td><%= gender(customer.gender) %></td><td><%= safe(customer.paxType || 'Adult') %></td><td></td><td><%= safe(customer.visaNumber) %></td><td><%= safe(customer.pnr) %></td></tr>
