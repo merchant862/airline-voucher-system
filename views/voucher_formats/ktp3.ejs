@@ -88,7 +88,6 @@
     td { height: 18px; }
     .passengers th:nth-child(1) { width: 34px; } .passengers th:nth-child(2) { width: 66px; } .passengers th:nth-child(3) { width: 298px; }
     .passengers th:nth-child(4) { width: 31px; } .passengers th:nth-child(5) { width: 37px; } .passengers th:nth-child(6) { width: 39px; }
-    .passengers th:nth-child(7) { width: 64px; } .passengers th:nth-child(8) { width: 62px; } .passengers th:nth-child(9) { width: 64px; } .passengers th:nth-child(10) { width: 70px; }
     .passengers th, .passengers td { padding: 1px 3px; line-height: 1; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: clip; }
     .passengers td { height: 12px; }
     .passengers td:first-child, .passengers td:nth-child(4), .passengers td:nth-child(5), .passengers td:nth-child(6) { text-align: center; }
@@ -158,13 +157,13 @@
     <section>
       <div class="section-title">Mutamers</div>
       <table class="passengers">
-        <thead><tr><th>SNO</th><th>Passport</th><th>Mutamer Name</th><th>G</th><th>PAX</th><th>Bed</th><th>MOFA #</th><th>GRP #</th><th>Visa #</th><th>PNR</th></tr></thead>
+        <thead><tr><th>SNO</th><th>Passport</th><th>Mutamer Name</th><th>G</th><th>PAX</th><th>Bed</th><th>Visa #</th><th>PNR</th></tr></thead>
         <tbody>
           <% passengerList.forEach((customer, index) => { %>
-            <tr><td><%= index + 1 %></td><td><%= safe(customer.passport) %></td><td><%= safe(customer.name) %></td><td><%= gender(customer.gender) %></td><td><%= safe(customer.paxType || 'Adult') %></td><td></td><td><%= safe(customer.mofaNumber || customer.mofa) %></td><td><%= safe(customer.groupNumber || customer.grpNumber) %></td><td><%= safe(customer.visaNumber) %></td><td><%= safe(customer.pnr) %></td></tr>
+            <tr><td><%= index + 1 %></td><td><%= safe(customer.passport) %></td><td><%= safe(customer.name) %></td><td><%= gender(customer.gender) %></td><td><%= safe(customer.paxType || 'Adult') %></td><td></td><td><%= safe(customer.visaNumber) %></td><td><%= safe(customer.pnr) %></td></tr>
           <% }); %>
           <% for (let i = passengerList.length; i < Math.min(10, passengerList.length + 1); i++) { %>
-            <tr class="empty-row"><% for (let cell = 0; cell < 10; cell++) { %><td></td><% } %></tr>
+            <tr class="empty-row"><% for (let cell = 0; cell < 8; cell++) { %><td></td><% } %></tr>
           <% } %>
         </tbody>
       </table>
