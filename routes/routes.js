@@ -31,6 +31,7 @@ const {
   upsertRoomTypePriceController
 } = require('../controllers/actions/roomTypePrices');
 const updateSettingsController = require('../controllers/actions/settings');
+const changePasswordController = require('../controllers/actions/changePassword');
 
 const auth   = require('../middlewares/auth');
 const deauth = require('../middlewares/deauth');
@@ -68,6 +69,7 @@ router.get('/api/voucher/update/:status/:id', auth(), updateVoucherStatusControl
 router.post('/room-type-prices', auth(), upsertRoomTypePriceController);
 router.post('/room-type-prices/delete/:id', auth(), deleteRoomTypePriceController);
 router.post('/settings', auth(), updateSettingsController);
+router.post('/api/admin/change-password', auth(), changePasswordController);
 router.post('/login', loginController);
 router.get('/logout', logoutController);
 
