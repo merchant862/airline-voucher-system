@@ -37,7 +37,8 @@ module.exports = (sequelize, DataTypes) => {
       'MED-JED-MED',
       'JED-MED-JED',
       'MED-MAK-MED',
-      'MED-MAK-JED'
+      'MED-MAK-JED',
+      'JED-MAK-MED'
     )
 
   }, {

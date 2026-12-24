@@ -1066,13 +1066,18 @@
           opt.value = t.route;
           opt.dataset.type = t.type;
           opt.textContent = `${t.route} - ${t.type}`;
-          if (initialRoute && t.route === initialRoute) opt.selected = true;
+          if (initialRoute && t.route === initialRoute &&
+              (t.type || '').trim().toLowerCase() === initialType.trim().toLowerCase()) {
+            opt.selected = true;
+          }
           routeSelect.appendChild(opt);
         });
       }
 
       // if existing route not found in API list, keep it as fallback option
-      const found = Array.from(routeSelect.options).some(o => o.value === initialRoute);
+      const found = Array.from(routeSelect.options).some(o =>
+        o.value === initialRoute && (o.dataset.type || '').trim().toLowerCase() === initialType.trim().toLowerCase()
+      );
       if (initialRoute && !found) {
         const opt = document.createElement('option');
         opt.value = initialRoute;

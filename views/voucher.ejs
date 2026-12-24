@@ -943,8 +943,13 @@ function addTransport(prefill = {}) {
     const div = document.createElement('div');
     div.className = 'transportRow';
 
+    let matchedTransportOption = false;
+    const desiredType = (prefill.transportType || '').trim().toLowerCase();
     const transportOptions = (window.transportListData || []).map(t => {
-        const selected = prefill.transportRoute === t.route ? 'selected' : '';
+        const selectedMatch = !matchedTransportOption && prefill.transportRoute === t.route &&
+            (!desiredType || (t.type || '').trim().toLowerCase() === desiredType);
+        if (selectedMatch) matchedTransportOption = true;
+        const selected = selectedMatch ? 'selected' : '';
         return `<option value="${escapeAttr(t.route)}" data-type="${escapeAttr(t.type)}" ${selected}>${escapeHtml(t.route)} - ${escapeHtml(t.type)}</option>`;
     }).join('');
 

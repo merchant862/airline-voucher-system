@@ -32,7 +32,7 @@ async function getVoucherWithFullRelations(req, res, next) {
                 { 
                     model: transports, 
                     as: 'transports',
-                    attributes: ['id', 'type', 'route', 'voucherId', 'createdAt', 'updatedAt']
+                    attributes: ['id', 'type', 'route', 'rate', 'voucherId', 'createdAt', 'updatedAt']
                 },
                 { 
                     model: notes, 
