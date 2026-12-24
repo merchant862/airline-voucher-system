@@ -175,6 +175,16 @@
 
     </table>
 
+    <% if (transports?.length) { %>
+        <div class="section-title">Transport/Services</div>
+        <table>
+            <tr><th>Type</th><th>Route</th></tr>
+            <% transports.forEach(transport => { %>
+                <tr><td><%= transport.type || '' %></td><td><%= transport.route || '' %></td></tr>
+            <% }) %>
+        </table>
+    <% } %>
+
     <!-- Flights -->
     <div class="section-title">Flight Details</div>
 

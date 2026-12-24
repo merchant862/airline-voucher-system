@@ -25,6 +25,7 @@
   const passengerList = Array.isArray(customers) ? customers : [];
   const hotelList = Array.isArray(hotels) ? hotels : [];
   const transportList = Array.isArray(transports) ? transports : [];
+  const transportRows = transportList.length ? transportList : [{}];
   const departure = departureFlight || {};
   const arrival = arrivalFlight || {};
   const foreignName = safe(foreignCompany?.name).replace(/\s*\(PBT\)\s*$/i, '');
@@ -32,6 +33,7 @@
   const children = passengerList.filter(c => /^children$/i.test(safe(c.gender))).length;
   const infants = passengerList.filter(c => /^infant$/i.test(safe(c.gender))).length;
   const totalNights = hotelList.reduce((sum, hotel) => sum + Number(hotel.nights || 0), 0);
+  const transportLayoutShift = Math.max(0, transportList.length - 1) * 18;
   const logo = company?.logo || foreignCompany?.logo || '';
   const logoIdentity = company?.imagePath || foreignCompany?.imagePath || logo;
   const largeLogo = /demo-meem-20261213/i.test(logoIdentity);
@@ -122,8 +124,8 @@
     .notes { margin-top: 7px; min-height: 18px; transform: translateY(-23px); color: var(--blue); font-family: "Times New Roman", Times, serif; font-size: 12px; font-weight: 700; font-style: italic; }
     .contacts { width: 765px; max-width: 765px; margin-top: 62px; }
     .contacts td { height: 48px; text-align: center; font-size: 11.95px; font-weight: 700; }
-    .contact-heading { position: absolute; left: 20px; top: calc(490px + <%= passengerLayoutShift %>px); width: 765px; text-align: center; font-family: "Times New Roman", Times, serif; font-size: 12px; font-weight: 700; }
-    .urdu { position: absolute; left: 42px; top: calc(720px + <%= passengerLayoutShift %>px); width: 732px; height: 224px; padding: 4px 12px 0; direction: rtl; text-align: right; color: #111; font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", Tahoma, Arial, sans-serif; font-size: 12px; line-height: 1.9; white-space: nowrap; }
+    .contact-heading { position: absolute; left: 20px; top: calc(490px + <%= passengerLayoutShift + transportLayoutShift %>px); width: 765px; text-align: center; font-family: "Times New Roman", Times, serif; font-size: 12px; font-weight: 700; }
+    .urdu { position: absolute; left: 42px; top: calc(720px + <%= passengerLayoutShift + transportLayoutShift %>px); width: 732px; height: 224px; padding: 4px 12px 0; direction: rtl; text-align: right; color: #111; font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", Tahoma, Arial, sans-serif; font-size: 12px; line-height: 1.9; white-space: nowrap; }
     .urdu div { margin: 0 0 4px; padding: 0; }
     .urdu div::before { content: "•"; display: inline-block; margin-left: 8px; font-family: Arial, sans-serif; font-size: 10px; vertical-align: middle; }
     .approved-stamp { position: absolute; left: 50%; top: 29%; z-index: 5; transform: translate(-50%, -50%) rotate(-50deg); color: rgba(144,238,144,.72); font-size: 44px; font-weight: 400; white-space: nowrap; pointer-events: none; }
@@ -184,7 +186,7 @@
       <div class="section-title">Transport/Services</div>
       <table class="transport">
         <thead><tr><th>Travel Date</th><th>Transporter</th><th>Type</th><th>Description</th></tr></thead>
-        <tbody><% const transport = transportList[0] || {}; %><tr><td><%= shortDate(voucher?.date) %></td><td></td><td><%= safe(transport.type) %></td><td><%= safe(transport.route) %></td></tr></tbody>
+        <tbody><% transportRows.forEach(transport => { %><tr><td><%= shortDate(voucher?.date) %></td><td></td><td><%= safe(transport.type) %></td><td><%= safe(transport.route) %></td></tr><% }); %></tbody>
       </table>
     </section>
 
